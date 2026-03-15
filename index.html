@@ -1,0 +1,203 @@
+html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>산책을 해보세요 - 감성 연결</title>
+    <style>
+        :root {
+            --bg-sky: #E0F2F1; /* 연한 파스텔 하늘 */
+            --bg-grass: #F1F8E9; /* 연한 파스텔 풀밭 */
+            --path-color: #F5EFE6; /* 부드러운 오솔길 색 */
+            --tree-leaf: #A3C9A8; /* 파스텔 나뭇잎 */
+            --tree-trunk: #D7CCC8; /* 파스텔 나무기둥 */
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Pretendard', sans-serif; 
+            /* 전체 배경: 하늘에서 풀밭으로 이어지는 그라데이션 */
+            background: linear-gradient(to bottom, var(--bg-sky) 0%, var(--bg-sky) 40%, var(--bg-grass) 100%);
+            background-attachment: fixed;
+            color: #3A4D39; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 오솔길 표현 (중앙 하단에서 뻗어나오는 곡선) */
+        body::before {
+            content: "";
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 60vh;
+            background: var(--path-color);
+            clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%); /* 멀리서 가까이 오는 길 */
+            opacity: 0.6;
+            z-index: -1;
+            filter: blur(10px);
+        }
+
+        /* 장식용 나무들 */
+        .deco-tree {
+            position: fixed;
+            bottom: 15vh;
+            font-size: 8rem;
+            opacity: 0.3;
+            z-index: -1;
+            filter: blur(2px);
+        }
+        .tree-left { left: 5%; transform: rotate(-5deg); }
+        .tree-right { right: 5%; transform: rotate(5deg); }
+
+        header { 
+            padding: 5rem 1rem; 
+            text-align: center; 
+            background: rgba(255, 255, 255, 0.2); /* 헤더 가독성을 위한 반투명 처리 */
+            backdrop-filter: blur(5px);
+        }
+        header h1 { font-size: 2.8rem; color: #2D4030; margin: 0; font-weight: 800; letter-spacing: -2px; }
+        header p { color: #52796F; margin-top: 10px; font-size: 1.2rem; }
+
+        .container { 
+            flex: 1; 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 3rem 2rem; 
+            width: 100%; 
+            box-sizing: border-box; 
+        }
+        
+        .nav-controls { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+        .back-btn { display: none; background: #52796F; color: white; padding: 10px 20px; border: none; border-radius: 25px; cursor: pointer; font-weight: 600; z-index: 20; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        #breadcrumb { font-size: 0.95rem; color: #52796F; background: rgba(255,255,255,0.7); padding: 8px 18px; border-radius: 20px; font-weight: 500; }
+
+        /* 3열 그리드 */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 50px; 
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.85); /* 배경이 살짝 비치는 투명감 */
+            border-radius: 25px; 
+            padding: 40px 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            text-align: center; 
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover { 
+            transform: scale(1.3); /* 1.5배는 너무 커서 1.3배로 최적화 */
+            z-index: 30; 
+            background: white;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+        }
+
+        .card h3 { margin: 0 0 10px 0; color: #2D4030; font-size: 1.2rem; }
+        .card p { color: #667A66; font-size: 0.9rem; }
+
+        /* 하단 그라데이션 대지 */
+        footer {
+            background: linear-gradient(to bottom, transparent, #F4EAE0); 
+            padding: 3rem 0 1.5rem 0;
+            text-align: center;
+        }
+        .footer-deco { font-size: 1.8rem; margin-bottom: 10px; letter-spacing: 20px; filter: grayscale(0.2); }
+        .footer-msg { font-size: 1.2rem; font-weight: 700; color: #8D7B68; margin: 0; }
+        .footer-copy { font-size: 0.8rem; color: #B5A491; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+</div>
+<!-- 배경 장식 나무 -->
+<div class="deco-tree tree-left">🌳</div>
+<div class="deco-tree tree-right">🌲</div>
+
+<header>
+    <h1>산책을 해보세요</h1>
+    <p>포근한 숲길을 걷듯, 마음이 닿는 곳으로.</p>
+</header>
+
+<div class="container">
+    <div class="nav-controls">
+        <button class="back-btn" id="backBtn" onclick="goBack()">← 뒤로 가기</button>
+        <div id="breadcrumb">🌿 홈</div>
+    </div>
+    
+    <div id="contentGrid" class="grid"></div>
+</div>
+
+<footer>
+    <div class="footer-deco">🐰 🌼 🌿 🐥 🌷</div>
+    <p class="footer-msg">오늘도 행복하세요</p>
+    <p class="footer-copy">&copy; 2024 가벼운 발걸음, 산책</p>
+</footer>
+
+<script>
+    let currentDepth = 0; 
+    let path = ["홈"];
+    const mainCategories = ["편안한 쉼터", "정보광장", "지혜의 숲", "바른 소식 길", "사색의 공간", "나눔의 들판"];
+
+    function render(title) {
+        const grid = document.getElementById('contentGrid');
+        const breadcrumb = document.getElementById('breadcrumb');
+        const backBtn = document.getElementById('backBtn');
+        
+        grid.innerHTML = ''; 
+        breadcrumb.innerText = "🌿 " + path.join(" > ");
+        backBtn.style.display = currentDepth > 0 ? "block" : "none";
+
+        const list = currentDepth === 0 ? mainCategories : Array.from({length: 9}, (_, i) => `${title} ${i + 1}번째 길`);
+        
+        list.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <h3>${item}</h3>
+                <p>${currentDepth < 5 ? (currentDepth + 1) + '단계 숲길' : '목적지'}</p>
+            `;
+            card.onclick = (e) => {
+                e.stopPropagation();
+                if(currentDepth < 5) {
+                    path.push(item);
+                    currentDepth++;
+                    render(item);
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                } else {
+                    alert("따뜻한 정보가 있는 곳으로 안내합니다.");
+                }
+            };
+            grid.appendChild(card);
+        });
+    }
+
+    function goBack() {
+        if (currentDepth > 0) {
+            path.pop();
+            currentDepth--;
+            render(path[path.length - 1]);
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    }
+
+    render();
+</script>
+
+</body>
+</html>
